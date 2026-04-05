@@ -1,0 +1,152 @@
+
+<!-- Eddie's Strings Assignment -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Set the character encoding -->
+  <meta charset="UTF-8" />
+  <!-- Page title -->
+  <title>String Validator</title>
+
+  <style>
+    /* Set the background color of the page */
+    body {
+      color: white;
+      background-color: black;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 60px;
+    }
+
+    /* Style the main heading */
+    h1 {
+      color: white;
+    }
+
+    /* Add spacing between the input labels and boxes */
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    /* Style the text input boxes */
+    input[type="text"] {
+      padding: 8px;
+      width: 250px;
+      margin-top: 5px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+    }
+
+    /* Style the submit button */
+    button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* Change button color when hovered */
+    button:hover {
+      background-color: #45a049;
+    }
+
+    /* Style the message box that shows errors or success */
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Page heading -->
+  <h1>Welcome! Enter Your Info</h1>
+
+  <!-- Short description for the user -->
+  <p>Fill out the form below to reveal a secret message!</p>
+
+  <!-- One form containing all inputs and the submit button -->
+  <form onsubmit="validate(); return false;">
+
+    <!-- First name input -->
+    <label for="firstName">First Name:</label>
+    <input type="text" id="firstName" placeholder="Enter first name" />
+
+    <!-- Last name input -->
+    <label for="lastName">Last Name:</label>
+    <input type="text" id="lastName" placeholder="Enter last name" />
+
+    <!-- Zip code input -->
+    <label for="zipCode">Zip Code:</label>
+    <input type="text" id="zipCode" placeholder="Enter zip code" maxlength="5" />
+
+    <!-- Single submit button for the whole form -->
+    <br />
+    <button type="submit">Submit</button>
+
+  </form>
+
+  <!-- This div will show validation messages or the secret message -->
+  <div id="message"></div>
+
+  <script>
+    // This function runs when the user clicks Submit
+    function validate() {
+
+      // Get the message div so we can display text in it
+      const messageBox = document.getElementById("message");
+
+      // Get the first name value and remove extra spaces
+      const firstName = document.getElementById("firstName").value.trim();
+
+      // Get the last name value and remove extra spaces
+      const lastName = document.getElementById("lastName").value.trim();
+
+      // Get the zip code value and remove extra spaces
+      const zipCode = document.getElementById("zipCode").value.trim();
+
+      // Check if the first or last name field is empty
+      if (firstName === "" || lastName === "") {
+        // Show error message and stop the program
+        messageBox.style.color = "red";
+        messageBox.innerHTML = "Please enter both your first and last name.";
+        return;
+      }
+
+      // Combine first name, a space, and last name into one variable
+      const fullName = firstName + " " + lastName;
+
+      // Check if the full name is more than 20 characters
+      if (fullName.length > 20) {
+        // Show a warning and stop the program
+        messageBox.style.color = "red";
+        messageBox.innerHTML = "Your full name is too long! It must be 20 characters or fewer. Yours is " + fullName.length + " characters.";
+        return;
+      }
+
+      // Check if the zip code is exactly 5 digits using a regular expression
+      const zipPattern = /^\d{5}$/;
+
+      // If the zip code does not match the pattern, show an error
+      if (!zipPattern.test(zipCode)) {
+        messageBox.style.color = "red";
+        messageBox.innerHTML = "Invalid zip code! Please enter correct zip code.";
+        return;
+      }
+
+      // If everything is valid, show the secret message
+      messageBox.style.color = "green";
+      messageBox.innerHTML = "YOU DID IT!";
+    }
+  </script>
+
+</body>
+</html>
